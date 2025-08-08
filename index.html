@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>꧁Story Protocol Event Banner Generator꧂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #111;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #3E9AF3;
+      margin-bottom: 20px;
+    }
+
+    .form {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select, button {
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background: #333;
+      color: white;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button {
+      background: #3E9AF3;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .banner-preview {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .banner-preview img.bg-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .circle-text {
+      position: absolute;
+      top: 23%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 75%;
+      text-align: center;
+      z-index: 1;
+      color: black;
+    }
+
+    .circle-text h1 {
+      margin: 10px 0;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: black;
+      text-shadow: 0.7px 0.7px 0 white, -0.7px -0.7px 0 white;
+    }
+
+    .circle-text h2 {
+      margin: 5px 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: black;
+      text-shadow: 0 0 1px rgba(0,0,0,0.2);
+    }
+
+    .hostby-text {
+      position: absolute;
+      bottom: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      font-weight: bold;
+      color: black;
+      z-index: 1;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    #eventTypeOtherInput {
+      display: none;
+    }
+
+    @media (max-width: 500px) {
+      .circle-text h1 {
+        font-size: 26px;
+      }
+      .circle-text h2 {
+        font-size: 14px;
+      }
+      .hostby-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>꧁Story Protocol Event Banner Generator꧂</h1>
+
+  <div class="form">
+    <label>Event Title</label>
+    <input type="text" id="title" placeholder="e.g., Story Quiz Night" />
+
+    <label>Date & Time</label>
+    <input type="text" id="datetime" placeholder="e.g., Aug 9, 8PM UTC+6" />
+
+    <label>Event Type</label>
+    <select id="eventTypeSelect" onchange="toggleOtherInput()">
+      <option value="Quiz">Quiz</option>
+      <option value="Karaoke">Karaoke</option>
+      <option value="AMA">AMA</option>
+      <option value="Other">Other</option>
+    </select>
+    <input type="text" id="eventTypeOtherInput" placeholder="Enter event type" />
+
+    <label>Where</label>
+    <select id="location">
+      <option value="Discord">Discord</option>
+      <option value="Website">Website</option>
+      <option value="Twitter">Twitter</option>
+    </select>
+
+    <label>Host By</label>
+    <input type="text" id="host" placeholder="e.g., Story Protocol Team" />
+
+    <div class="btn-group">
+      <button onclick="generateBanner()">Generate Banner</button>
+      <button onclick="downloadBanner()">Download Banner</button>
+    </div>
+  </div>
+
+  <div class="banner-preview" id="banner">
+    <img src="https://i.postimg.cc/RFTgqptR/Picsart-25-08-07-17-31-57-978.jpg" class="bg-image" />
+    <div class="circle-text">
+      <h1 id="bannerTitle">Story Quiz Night</h1>
+      <h2 id="bannerDatetime">📅 When: Aug 9, 8PM</h2>
+      <h2 id="bannerType">🎯 Event Type: Quiz</h2>
+      <h2 id="bannerLocation">📍 Where: Discord</h2>
+    </div>
+    <div class="hostby-text" id="bannerHost">🎤 Host By: Story Team</div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    function toggleOtherInput() {
+      const eventTypeSelect = document.getElementById("eventTypeSelect");
+      const otherInput = document.getElementById("eventTypeOtherInput");
+
+      if (eventTypeSelect.value === "Other") {
+        otherInput.style.display = "block";
+      } else {
+        otherInput.style.display = "none";
+      }
+    }
+
+    function generateBanner() {
+      const title = document.getElementById("title").value || "Story Quiz Night";
+      const datetime = document.getElementById("datetime").value || "Aug 9, 8PM";
+      const eventTypeSelect = document.getElementById("eventTypeSelect").value;
+      const eventTypeOther = document.getElementById("eventTypeOtherInput").value;
+      const eventType = eventTypeSelect === "Other" ? eventTypeOther : eventTypeSelect;
+      const location = document.getElementById("location").value || "Discord";
+      const host = document.getElementById("host").value || "Story Protocol";
+
+      document.getElementById("bannerTitle").innerText = title;
+      document.getElementById("bannerDatetime").innerText = `📅 When: ${datetime}`;
+      document.getElementById("bannerType").innerText = `🎯 Event Type: ${eventType}`;
+      document.getElementById("bannerLocation").innerText = `📍 Where: ${location}`;
+      document.getElementById("bannerHost").innerText = `🎤 Host By: ${host}`;
+    }
+
+    function downloadBanner() {
+      const banner = document.getElementById("banner");
+      html2canvas(banner, { useCORS: true }).then(function(canvas) {
+        const link = document.createElement('a');
+        link.download = 'event-banner.png';
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
